@@ -765,8 +765,8 @@ private
 
   def transfer_encode msg_part
     ## return the message unchanged if it's already encoded
-    if (msg_part.header["Content-Transfer-Encoding"] == "base64" ||
-        msg_part.header["Content-Transfer-Encoding"] == "quoted-printable")
+    case msg_part.header.fetch("Content-Transfer-Encoding", "7bit").downcase.strip
+    when "base64", "quoted-printable"
       return msg_part
     end
 

@@ -1,0 +1,30 @@
+To: Fake Receiver <fake_receiver@localhost>
+From: Fake Sender <fake_sender@example.invalid>
+Date: Sun, 29 Nov 2026 18:38:48 +1100
+Subject: test message with PDF attachment
+Content-Type: multipart/mixed; boundary="=-1795937896-259202-192316-1645-3-="
+MIME-Version: 1.0
+
+
+--=-1795937896-259202-192316-1645-3-=
+Content-Disposition: inline
+Content-Type: text/plain; charset=utf8
+Content-Transfer-Encoding: 8bit
+
+This is the body.
+
+--=-1795937896-259202-192316-1645-3-=
+Content-Disposition: attachment; filename="minimal.pdf"
+Content-Type: application/pdf; name="minimal.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjAKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+
+ZW5kb2JqCjIgMCBvYmo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50
+IDE+PmVuZG9iagozIDAgb2JqPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9N
+ZWRpYUJveFswIDAgNjEyIDc5Ml0vUmVzb3VyY2VzPDw+Pj4+ZW5kb2JqCnhy
+ZWYKMCA0CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBu
+IAowMDAwMDAwMDUyIDAwMDAwIG4gCjAwMDAwMDAxMDEgMDAwMDAgbiAKdHJh
+aWxlcjw8L1NpemUgNC9Sb290IDEgMCBSPj4Kc3RhcnR4cmVmCjE3OAolJUVP
+Rgo=
+
+--=-1795937896-259202-192316-1645-3-=--

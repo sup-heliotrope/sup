@@ -77,7 +77,7 @@ EOS
 
     ## raw_content is the post-MIME-decode content. this is used for
     ## saving the attachment to disk.
-    attr_reader :content_type, :filename, :lines, :raw_content
+    attr_reader :content_type, :filename, :lines, :raw_content, :encoded_content
     bool_reader :quotable
 
     ## store tempfile objects as class variables so that they

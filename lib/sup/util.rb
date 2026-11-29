@@ -120,6 +120,19 @@ module RMail
         end
       a
     end
+
+    def self.make_forwarded_attachment orig
+      headers_to_copy = %w[Content-Disposition Content-Type Content-Transfer-Encoding]
+      a = Message.new
+      orig.header.select(*headers_to_copy).each do |name, value|
+        a.header.add name, value
+      end
+      unless a.header.field? "Content-Disposition"
+        a.header["Content-Disposition"] = "attachment; filename=\"unknown\""
+      end
+      a.body = orig.body || "".b
+      a
+    end
   end
 
   module CustomizedSerialize
