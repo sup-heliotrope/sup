@@ -82,7 +82,9 @@ module RMail
       content_type = File.mime(fn) || "application/octet-stream"
       content_type = content_type.sub(/; charset=binary/, "") if content_type =~ /^application\//
       payload = IO.binread fn
-      encoding = if content_type =~ /^text\/|^message\/|^application\/mbox\b/i
+      encoding = if content_type =~ /^message\//
+        payload.ascii_only? ? "7bit" : "8bit"
+      elsif content_type =~ /^text\/|^application\/mbox\b/i
         if payload.include?("\0") || payload.each_line.any? { |l| l.bytesize > 998 } || payload =~ /\r(?!\n)/
           "quoted-printable"
         elsif !payload.ascii_only?
