@@ -37,7 +37,7 @@ class TestRMailMessage < Minitest::Test
 
   def test_make_file_attachment_mimetype_guessing
     [
-      ["git-format.patch", "application/mbox; charset=us-ascii", "7bit"],
+      ["git-format.patch", "application/mbox", "7bit"],
       ["traditional.patch", "text/x-diff; charset=us-ascii", "7bit"],
       ["configure", "text/x-shellscript; charset=us-ascii", "7bit"],
       ["hello.c", "text/x-c; charset=utf-8", "8bit"],
@@ -52,7 +52,7 @@ class TestRMailMessage < Minitest::Test
       ["main.ts", "text/plain; charset=us-ascii", "7bit"],
       ["koi8.txt", "text/plain; charset=iso-8859-1", "8bit"],
       ["cp1251.txt", "text/plain; charset=iso-8859-1", "8bit"],
-      ["minimal.pdf", "application/pdf; charset=us-ascii", "base64"],
+      ["minimal.pdf", "application/pdf", "base64"],
       ["board.dtb", "application/octet-stream", "base64"],
       ["hello", "application/x-executable", "base64"],
       ["module.wasm", "application/wasm", "base64"],
@@ -61,7 +61,7 @@ class TestRMailMessage < Minitest::Test
       a = RMail::Message.make_file_attachment fixture_path("attachments/#{fn}")
       expected_content_type += "; name=\"#{fn}\""
       expected_content_type.sub!(/text\/x-hex/, "text/plain") unless Magic.version >= 546
-      expected_content_type.sub!(/application\/mbox/, "text/x-diff") unless Magic.version >= 546
+      expected_content_type.sub!(/application\/mbox/, "text/x-diff; charset=us-ascii") unless Magic.version >= 546
       expected_content_type.sub!(/application\/wasm/, "application/octet-stream") unless Magic.version >= 543
       expected_content_type.sub!(/application\/wasm/, "application/octet-stream") if fn == "module.wasm" and Magic.version >= 547
       expected_content_type.sub!(/application\/wasm/, "application/octet-stream") if fn == "component.wasm" and Magic.version < 547
@@ -73,8 +73,8 @@ class TestRMailMessage < Minitest::Test
 
   def test_make_file_attachment_nested_emails
     [
-      ["simple-message.eml", "message/rfc822; charset=us-ascii", "7bit"],
-      ["utf8-header.eml", "message/rfc822; charset=utf-8", "8bit"],
+      ["simple-message.eml", "message/rfc822", "7bit"],
+      ["utf8-header.eml", "message/rfc822", "8bit"],
     ].each do |fn, expected_content_type, expected_encoding|
       a = RMail::Message.make_file_attachment fixture_path(fn)
       expected_content_type += "; name=\"#{fn}\""

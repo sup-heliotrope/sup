@@ -79,8 +79,11 @@ module RMail
   class Message
     def self.make_file_attachment fn
       bfn = File.basename fn
-      content_type = File.mime(fn) || "application/octet-stream"
-      content_type = content_type.sub(/; charset=binary/, "") if content_type =~ /^application\//
+      content_type = File.type(fn) || "application/octet-stream"
+      if content_type =~ /^text\//
+        charset = File.magic fn, Magic::MIME_ENCODING
+        content_type += "; charset=#{charset}" if charset && charset != "binary"
+      end
       payload = IO.binread fn
       encoding = if content_type =~ /^message\//
         payload.ascii_only? ? "7bit" : "8bit"
