@@ -115,10 +115,10 @@
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "06y14chi5ywrwx4gsh7zh3j472y924rzrsy0s7i6bbkhxsc3ffy0";
+      sha256 = "1clzrrjh0s9skjmwgrvdgz979nva2jwcv26wwxhvwri8qzbwk42b";
       type = "gem";
     };
-    version = "1.4.15";
+    version = "1.4.16";
   };
   optimist = {
     groups = ["default"];

@@ -20,7 +20,7 @@ GEM
     method_source (1.1.0)
     mini_portile2 (2.8.9)
     minitest (5.27.0)
-    ncursesw (1.4.15)
+    ncursesw (1.4.16)
     optimist (3.2.1)
     parallel (2.2.0)
     parser (3.3.12.0)
